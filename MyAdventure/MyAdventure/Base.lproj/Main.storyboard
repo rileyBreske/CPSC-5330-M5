@@ -1,24 +1,194 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13122.16" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13104.12"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
         <!--View Controller-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="MyAdventure" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" xcode11CocoaTouchSystemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="scr-V1-001">
+                                <rect key="frame" x="0.0" y="118" width="393" height="666"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cnt-V1-001">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="580"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Station Zero" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ttl-L1-001">
+                                                <rect key="frame" x="24" y="24.000000000000004" width="345" height="38.333333333333343"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="32"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="crd-V1-001">
+                                                <rect key="frame" x="24" y="82.333333333333343" width="345" height="52.333333333333343"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Story text..." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="str-L1-001">
+                                                        <rect key="frame" x="16" y="15.999999999999998" width="313" height="20.333333333333329"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                                <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="bottom" secondItem="str-L1-001" secondAttribute="bottom" constant="16" id="c-str-bot-crd"/>
+                                                    <constraint firstItem="str-L1-001" firstAttribute="leading" secondItem="crd-V1-001" secondAttribute="leading" constant="16" id="c-str-lead-crd"/>
+                                                    <constraint firstItem="str-L1-001" firstAttribute="top" secondItem="crd-V1-001" secondAttribute="top" constant="16" id="c-str-top-crd"/>
+                                                    <constraint firstAttribute="trailing" secondItem="str-L1-001" secondAttribute="trailing" constant="16" id="c-str-trail-crd"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="14"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </view>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Result" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="res-L1-001">
+                                                <rect key="frame" x="24" y="154.66666666666669" width="345" height="31.333333333333343"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="26"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ch1-B1-001">
+                                                <rect key="frame" x="24" y="158.66666666666669" width="345" height="56"/>
+                                                <color key="backgroundColor" systemColor="systemBlueColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="56" id="ch1-h1-001"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                                                <inset key="contentEdgeInsets" minX="16" minY="12" maxX="16" maxY="12"/>
+                                                <state key="normal" title="Choice 1">
+                                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                </state>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="14"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                                <connections>
+                                                    <action selector="choice1ButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="ch1-a1-001"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ch2-B1-001">
+                                                <rect key="frame" x="24" y="230.66666666666669" width="345" height="56"/>
+                                                <color key="backgroundColor" systemColor="systemIndigoColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="56" id="ch2-h1-001"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                                                <inset key="contentEdgeInsets" minX="16" minY="12" maxX="16" maxY="12"/>
+                                                <state key="normal" title="Choice 2">
+                                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                </state>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="14"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                                <connections>
+                                                    <action selector="choice2ButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="ch2-a1-001"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rst-B1-001">
+                                                <rect key="frame" x="96.666666666666686" y="206" width="200" height="56"/>
+                                                <color key="backgroundColor" systemColor="systemOrangeColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="56" id="rst-h1-001"/>
+                                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="200" id="rst-w1-001"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                                                <inset key="contentEdgeInsets" minX="16" minY="12" maxX="16" maxY="12"/>
+                                                <state key="normal" title="Start New Adventure">
+                                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                </state>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="14"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                                <connections>
+                                                    <action selector="restartButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="rst-a1-001"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="ch2-B1-001" secondAttribute="bottom" constant="40" id="c-bot-ch2"/>
+                                            <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="rst-B1-001" secondAttribute="bottom" constant="40" id="c-bot-rst"/>
+                                            <constraint firstItem="ch1-B1-001" firstAttribute="leading" secondItem="cnt-V1-001" secondAttribute="leading" constant="24" id="c-ch1-lead"/>
+                                            <constraint firstItem="ch1-B1-001" firstAttribute="top" secondItem="crd-V1-001" secondAttribute="bottom" constant="24" id="c-ch1-top"/>
+                                            <constraint firstAttribute="trailing" secondItem="ch1-B1-001" secondAttribute="trailing" constant="24" id="c-ch1-trail"/>
+                                            <constraint firstItem="ch2-B1-001" firstAttribute="leading" secondItem="cnt-V1-001" secondAttribute="leading" constant="24" id="c-ch2-lead"/>
+                                            <constraint firstItem="ch2-B1-001" firstAttribute="top" secondItem="ch1-B1-001" secondAttribute="bottom" constant="16" id="c-ch2-top"/>
+                                            <constraint firstAttribute="trailing" secondItem="ch2-B1-001" secondAttribute="trailing" constant="24" id="c-ch2-trail"/>
+                                            <constraint firstItem="crd-V1-001" firstAttribute="leading" secondItem="cnt-V1-001" secondAttribute="leading" constant="24" id="c-crd-lead"/>
+                                            <constraint firstItem="crd-V1-001" firstAttribute="top" secondItem="ttl-L1-001" secondAttribute="bottom" constant="20" id="c-crd-top"/>
+                                            <constraint firstAttribute="trailing" secondItem="crd-V1-001" secondAttribute="trailing" constant="24" id="c-crd-trail"/>
+                                            <constraint firstItem="res-L1-001" firstAttribute="leading" secondItem="cnt-V1-001" secondAttribute="leading" constant="24" id="c-res-lead"/>
+                                            <constraint firstItem="res-L1-001" firstAttribute="top" secondItem="crd-V1-001" secondAttribute="bottom" constant="20" id="c-res-top"/>
+                                            <constraint firstAttribute="trailing" secondItem="res-L1-001" secondAttribute="trailing" constant="24" id="c-res-trail"/>
+                                            <constraint firstItem="rst-B1-001" firstAttribute="centerX" secondItem="cnt-V1-001" secondAttribute="centerX" id="c-rst-cx"/>
+                                            <constraint firstItem="rst-B1-001" firstAttribute="top" secondItem="res-L1-001" secondAttribute="bottom" constant="20" id="c-rst-top"/>
+                                            <constraint firstItem="ttl-L1-001" firstAttribute="leading" secondItem="cnt-V1-001" secondAttribute="leading" constant="24" id="c-ttl-lead"/>
+                                            <constraint firstItem="ttl-L1-001" firstAttribute="top" secondItem="cnt-V1-001" secondAttribute="top" constant="24" id="c-ttl-top"/>
+                                            <constraint firstAttribute="trailing" secondItem="ttl-L1-001" secondAttribute="trailing" constant="24" id="c-ttl-trail"/>
+                                            <constraint firstAttribute="height" constant="580" id="eKS-Z1-CDk"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="bottom" secondItem="cnt-V1-001" secondAttribute="bottom" id="c-cnt-bot"/>
+                                    <constraint firstItem="cnt-V1-001" firstAttribute="leading" secondItem="scr-V1-001" secondAttribute="leading" id="c-cnt-lead"/>
+                                    <constraint firstItem="cnt-V1-001" firstAttribute="top" secondItem="scr-V1-001" secondAttribute="top" id="c-cnt-top"/>
+                                    <constraint firstAttribute="trailing" secondItem="cnt-V1-001" secondAttribute="trailing" id="c-cnt-trail-sv"/>
+                                    <constraint firstItem="cnt-V1-001" firstAttribute="width" secondItem="scr-V1-001" secondAttribute="width" id="c-cnt-width"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="scr-V1-001" secondAttribute="bottom" id="c-sv-bot"/>
+                            <constraint firstItem="scr-V1-001" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="c-sv-lead"/>
+                            <constraint firstItem="scr-V1-001" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="c-sv-top"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="scr-V1-001" secondAttribute="trailing" id="c-sv-trail"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="choice1Button" destination="ch1-B1-001" id="o-ch1-001"/>
+                        <outlet property="choice2Button" destination="ch2-B1-001" id="o-ch2-001"/>
+                        <outlet property="restartButton" destination="rst-B1-001" id="o-rst-001"/>
+                        <outlet property="resultLabel" destination="res-L1-001" id="o-res-001"/>
+                        <outlet property="scrollView" destination="scr-V1-001" id="o-sv-001"/>
+                        <outlet property="storyLabel" destination="str-L1-001" id="o-str-001"/>
+                        <outlet property="titleLabel" destination="ttl-L1-001" id="o-ttl-001"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="139" y="131"/>
         </scene>
     </scenes>
+    <resources>
+        <systemColor name="secondarySystemBackgroundColor">
+            <color red="0.94901960780000005" green="0.94901960780000005" blue="0.96862745100000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemBlueColor">
+            <color red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemIndigoColor">
+            <color red="0.34509803919999998" green="0.33725490200000002" blue="0.83921568629999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemOrangeColor">
+            <color red="1" green="0.58431372550000005" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
 </document>

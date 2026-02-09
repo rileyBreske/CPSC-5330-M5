@@ -2,14 +2,13 @@
 //  ViewController.swift
 //  MyAdventure
 //
-//  Controller for Adventure Game
+//  Created by Riley Breske on 2/8/26.
 //
 
 import UIKit
 
 class ViewController: UIViewController {
 
-    // MARK: - IBOutlets (Connected to Storyboard)
     @IBOutlet weak var scrollView: UIScrollView!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var storyLabel: UILabel!
@@ -18,91 +17,99 @@ class ViewController: UIViewController {
     @IBOutlet weak var resultLabel: UILabel!
     @IBOutlet weak var restartButton: UIButton!
 
-    // MARK: - Properties (Model)
     private var adventureStory = AdventureStory()
 
-    // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
-        setupInitialState()
-        updateUI()
-    }
 
-    // MARK: - Setup
-    private func setupInitialState() {
+        if let descriptor = UIFont.systemFont(ofSize: 32, weight: .bold)
+            .fontDescriptor.withDesign(.rounded) {
+            titleLabel.font = UIFont(descriptor: descriptor, size: 32)
+        }
+
+        storyLabel.superview?.clipsToBounds = true
+
+        for button in [choice1Button, choice2Button, restartButton] {
+            button?.clipsToBounds = true
+            button?.titleLabel?.numberOfLines = 0
+            button?.titleLabel?.textAlignment = .center
+        }
+
         resultLabel.isHidden = true
         restartButton.isHidden = true
-        choice1Button.titleLabel?.numberOfLines = 0
-        choice1Button.titleLabel?.textAlignment = .center
-        choice2Button.titleLabel?.numberOfLines = 0
-        choice2Button.titleLabel?.textAlignment = .center
+        updateUI(animated: false)
     }
 
-    // MARK: - IBActions
     @IBAction func choice1ButtonTapped(_ sender: UIButton) {
         adventureStory.makeChoice(choice: 1)
-        updateUI()
-        addFeedbackAnimation(for: sender)
+        updateUI(animated: true)
+        animateButton(sender)
     }
 
     @IBAction func choice2ButtonTapped(_ sender: UIButton) {
         adventureStory.makeChoice(choice: 2)
-        updateUI()
-        addFeedbackAnimation(for: sender)
+        updateUI(animated: true)
+        animateButton(sender)
     }
 
     @IBAction func restartButtonTapped(_ sender: UIButton) {
         adventureStory.restart()
-        updateUI()
-        addFeedbackAnimation(for: sender)
+        updateUI(animated: true)
+        animateButton(sender)
     }
 
-    // MARK: - Update UI
-    private func updateUI() {
+    private func updateUI(animated: Bool) {
         let currentNode = adventureStory.getCurrentNode()
-        storyLabel.text = currentNode.storyText
 
-        if currentNode.isEnding {
-            choice1Button.isHidden = true
-            choice2Button.isHidden = true
-            resultLabel.isHidden = false
-            if let isSuccessful = currentNode.isSuccessful {
-                if isSuccessful {
-                    resultLabel.text = "🎉 SUCCESS! 🎉"
-                    resultLabel.textColor = UIColor.systemGreen
-                    view.backgroundColor = UIColor.systemGreen.withAlphaComponent(0.1)
-                } else {
-                    resultLabel.text = "💀 GAME OVER 💀"
-                    resultLabel.textColor = UIColor.systemRed
-                    view.backgroundColor = UIColor.systemRed.withAlphaComponent(0.1)
+        let applyChanges = {
+            self.storyLabel.text = currentNode.storyText
+
+            if currentNode.isEnding {
+                self.choice1Button.isHidden = true
+                self.choice2Button.isHidden = true
+                self.resultLabel.isHidden = false
+                self.restartButton.isHidden = false
+
+                if let success = currentNode.isSuccessful {
+                    self.resultLabel.text = success ? "🎉 SUCCESS! 🎉" : "💀 GAME OVER 💀"
+                    self.resultLabel.textColor = success ? .systemGreen : .systemRed
+                    let tint: UIColor = success ? .systemGreen : .systemRed
+                    self.view.backgroundColor = tint.withAlphaComponent(0.08)
                 }
-            }
-            restartButton.isHidden = false
-        } else {
-            choice1Button.isHidden = false
-            choice2Button.isHidden = false
-            resultLabel.isHidden = true
-            restartButton.isHidden = true
-            view.backgroundColor = UIColor.systemBackground
+            } else {
+                self.choice1Button.isHidden = false
+                self.choice2Button.isHidden = false
+                self.resultLabel.isHidden = true
+                self.restartButton.isHidden = true
+                self.view.backgroundColor = .systemBackground
 
-            if let choice1Text = currentNode.choice1 {
-                choice1Button.setTitle(choice1Text, for: .normal)
-            }
-            if let choice2Text = currentNode.choice2 {
-                choice2Button.setTitle(choice2Text, for: .normal)
+                if let text = currentNode.choice1 {
+                    self.choice1Button.setTitle(text, for: .normal)
+                }
+                if let text = currentNode.choice2 {
+                    self.choice2Button.setTitle(text, for: .normal)
+                }
             }
         }
 
-        scrollView.setContentOffset(.zero, animated: true)
+        if animated {
+            UIView.transition(with: storyLabel.superview ?? storyLabel,
+                              duration: 0.25,
+                              options: .transitionCrossDissolve,
+                              animations: applyChanges)
+        } else {
+            applyChanges()
+        }
+
+        scrollView.setContentOffset(.zero, animated: animated)
     }
 
-    // MARK: - Animations
-    private func addFeedbackAnimation(for button: UIButton) {
+    private func animateButton(_ button: UIButton) {
         UIView.animate(withDuration: 0.1, animations: {
             button.transform = CGAffineTransform(scaleX: 0.95, y: 0.95)
         }) { _ in
             UIView.animate(withDuration: 0.1) {
-                button.transform = CGAffineTransform.identity
+                button.transform = .identity
             }
         }
     }

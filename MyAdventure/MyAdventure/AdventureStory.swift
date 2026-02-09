@@ -2,7 +2,7 @@
 //  AdventureStory.swift
 //  MyAdventure
 //
-//  Model for Adventure Story
+//  Created by Riley Breske on 2/8/26.
 //
 
 import Foundation
@@ -33,81 +33,81 @@ class AdventureStory {
     var currentNodeIndex: Int = 0
 
     let storyNodes: [AdventureNode] = [
-        // Node 0 - Start
+        // 0 - Start
         AdventureNode(
-            storyText: "You discover an ancient map leading to the Lost Temple of Aztlan, hidden deep in the jungle. Legend says it holds unimaginable treasures, but many who entered never returned.",
-            choice1: "🚁 Hire a helicopter pilot to fly over the jungle",
-            choice2: "🥾 Trek through the jungle with a local guide",
+            storyText: "You wake up on the cold floor of an abandoned space station. Red emergency lights pulse overhead and a broken intercom crackles with static. Through the viewport you can see Earth — impossibly far away. The last thing you remember is volunteering for a deep-space survey mission.",
+            choice1: "🖥️ Check the station's main terminal",
+            choice2: "🚪 Head toward the airlock corridor",
             choice1Destination: 1,
             choice2Destination: 2
         ),
-        // Node 1 - Helicopter path (Layer 2)
+        // 1 - Terminal
         AdventureNode(
-            storyText: "The helicopter drops you at the temple entrance. You see two passages: one glowing with golden light, another covered in warning symbols.",
-            choice1: "✨ Follow the golden light",
-            choice2: "⚠️ Investigate the warning symbols",
+            storyText: "The terminal flickers to life. Ship logs reveal that the crew evacuated weeks ago after a reactor malfunction. One escape pod remains docked in Bay 7, but the reactor is approaching critical meltdown. A blinking alert reads: 'COOLANT SYSTEM OVERRIDE AVAILABLE.'",
+            choice1: "🧊 Attempt the coolant override",
+            choice2: "🚀 Rush to Bay 7 for the escape pod",
             choice1Destination: 3,
             choice2Destination: 4
         ),
-        // Node 2 - Jungle trek path (Layer 2)
+        // 2 - Airlock corridor
         AdventureNode(
-            storyText: "Your guide leads you to a hidden entrance. Inside, you find a chamber with two paths: one has fresh footprints, the other has ancient carvings.",
-            choice1: "👣 Follow the fresh footprints",
-            choice2: "🗿 Study the ancient carvings",
+            storyText: "The corridor is dark and sections of the hull have buckled inward. You find a sealed bulkhead door with two options: a maintenance shaft running below the floor, or a decompression warning on the door itself with an override keypad.",
+            choice1: "🔧 Crawl through the maintenance shaft",
+            choice2: "🔢 Try the override keypad",
             choice1Destination: 5,
             choice2Destination: 6
         ),
-        // Node 3 - Golden light (Layer 3 - FAIL)
+        // 3 - Coolant override
         AdventureNode(
-            storyText: "The golden light was a trap! The floor collapses beneath you. You fall into a pit of ancient traps. Your adventure ends here.",
+            storyText: "You reroute the coolant lines and the reactor temperature begins to drop. The station stabilizes. With the immediate danger gone you have time to send a distress signal. Within hours, a rescue shuttle locks onto your beacon. You're going home.",
             isEnding: true,
-            isSuccessful: false
+            isSuccessful: true
         ),
-        // Node 4 - Warning symbols (Layer 3)
+        // 4 - Rush to Bay 7
         AdventureNode(
-            storyText: "The warning symbols reveal a secret mechanism. You solve the puzzle and discover a hidden chamber filled with gold and artifacts!",
-            choice1: "💎 Take the large golden idol",
-            choice2: "📜 Take only the ancient scrolls",
+            storyText: "You sprint through the station's winding halls and reach Bay 7. The escape pod is there but its navigation computer is fried. You can launch manually and hope for the best, or take a few minutes to patch the nav system using spare parts from the bay.",
+            choice1: "🎯 Launch manually — no time to waste",
+            choice2: "🛠️ Patch the navigation system first",
             choice1Destination: 7,
             choice2Destination: 8
         ),
-        // Node 5 - Footprints (Layer 3)
+        // 5 - Maintenance shaft
         AdventureNode(
-            storyText: "The footprints belong to treasure hunters who triggered a deadly trap. You barely escape as the ceiling begins to collapse!",
-            choice1: "🏃 Run back the way you came",
-            choice2: "🧗 Climb up through a crack in the wall",
+            storyText: "You squeeze through the cramped shaft. Halfway through, you hear a loud groaning of metal. The section behind you collapses, but you pull yourself into a pressurized cargo bay. Inside you find an emergency survival kit and a short-range transmitter.",
+            choice1: "📡 Broadcast an SOS on all frequencies",
+            choice2: "🔍 Search the cargo bay for another way out",
             choice1Destination: 9,
             choice2Destination: 10
         ),
-        // Node 6 - Ancient carvings (Layer 3 - SUCCESS)
+        // 6 - Override keypad
         AdventureNode(
-            storyText: "The carvings tell the story of the temple's guardians. You perform the ritual described and the temple reveals its treasures to you safely!",
-            isEnding: true,
-            isSuccessful: true
-        ),
-        // Node 7 - Golden idol (Layer 4 - FAIL)
-        AdventureNode(
-            storyText: "As you grab the idol, a massive boulder starts rolling toward you! You run as fast as you can but the boulder catches up. Your adventure ends here.",
+            storyText: "You punch in the factory default code. The bulkhead slides open — and the air rushes out. The section beyond was already decompressed. You're pulled into the vacuum before you can react.",
             isEnding: true,
             isSuccessful: false
         ),
-        // Node 8 - Ancient scrolls (Layer 4 - SUCCESS)
+        // 7 - Launch manually
         AdventureNode(
-            storyText: "You wisely take only the scrolls. The temple's spirits recognize your respect and guide you safely out with ancient knowledge worth more than gold!",
-            isEnding: true,
-            isSuccessful: true
-        ),
-        // Node 9 - Run back (Layer 4 - FAIL)
-        AdventureNode(
-            storyText: "You get trapped in the collapsing tunnel. Your adventure ends here.",
+            storyText: "The pod launches clean, but without navigation you drift further from any shipping lane. Days pass. Your oxygen runs low and no one answers your radio calls. The stars are beautiful, but they're the last thing you see.",
             isEnding: true,
             isSuccessful: false
         ),
-        // Node 10 - Climb up (Layer 4 - SUCCESS)
+        // 8 - Patch nav system
         AdventureNode(
-            storyText: "You climb through the crack and find yourself in the temple's treasure vault! You collect the treasures and escape safely through a hidden exit!",
+            storyText: "It takes precious minutes, but you splice the backup chip into the nav board. The system boots, locks onto the nearest relay station, and the pod launches on a perfect trajectory. Three days later you dock safely at Lunar Gateway.",
             isEnding: true,
             isSuccessful: true
+        ),
+        // 9 - Broadcast SOS
+        AdventureNode(
+            storyText: "Your signal bounces off a nearby relay satellite. A mining vessel picks it up and changes course. They dock with the station just as auxiliary power gives out. The miners pull you aboard, wrap you in a thermal blanket, and head for Earth.",
+            isEnding: true,
+            isSuccessful: true
+        ),
+        // 10 - Search cargo bay
+        AdventureNode(
+            storyText: "You find crates of supplies but no exit. The cargo bay doors only open to space. Without a suit, there's nowhere to go. The station's power finally dies and you're left in darkness, waiting for a rescue that never comes.",
+            isEnding: true,
+            isSuccessful: false
         )
     ]
 
